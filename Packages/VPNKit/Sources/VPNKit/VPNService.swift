@@ -34,8 +34,9 @@ public enum VPNStatus: String, Codable, Sendable, CaseIterable {
     public var controlLabel: String {
         switch self {
         case .disconnected: "Off"
+        case .connecting: "Starting…"
         case .disconnecting: "Stopping…"
-        case .connecting, .connected, .unknown: label
+        case .connected, .unknown: label
         }
     }
 }

@@ -46,7 +46,7 @@ import VPNKit
     // The medium tile in Control Center has space for approximately 11 characters on one line.
     @Test(arguments: [
         (VPNStatus.disconnected, "Off"),
-        (.connecting, "Connecting…"),
+        (.connecting, "Starting…"),
         (.connected, "Connected"),
         (.disconnecting, "Stopping…"),
         (.unknown, "Unknown"),
