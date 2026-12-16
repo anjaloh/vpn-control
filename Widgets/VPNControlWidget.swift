@@ -36,7 +36,7 @@ extension VPNControlWidget {
 
     struct Provider: AppIntentControlValueProvider {
         func previewValue(configuration: SelectVPNIntent) -> State {
-            State(serviceID: "", name: configuration.vpn?.name ?? "VPN", detail: "Not Connected", isOn: false)
+            State(serviceID: "", name: configuration.vpn?.name ?? "VPN", detail: "Off", isOn: false)
         }
 
         func currentValue(configuration: SelectVPNIntent) async throws -> State {
@@ -48,8 +48,9 @@ extension VPNControlWidget {
             )
             switch target {
             case let .service(service):
-                return State(
-                    serviceID: service.id, name: service.name, detail: service.status.label, isOn: service.status.isOn)
+                // "Not Connected" does not fit on one line of the medium tile.
+                let detail = service.status == .disconnected ? "Off" : service.status.label
+                return State(serviceID: service.id, name: service.name, detail: detail, isOn: service.status.isOn)
             case .unavailable:
                 return State(
                     serviceID: "", name: configuration.vpn?.name ?? "VPN", detail: "Not Available", isOn: false)
