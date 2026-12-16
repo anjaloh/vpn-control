@@ -31,6 +31,12 @@ import VPNKit
         #expect(target == .service(office))
     }
 
+    @Test func withoutAnEnabledServiceTheFirstServiceWins() {
+        let older = VPNService(id: "D", name: "Older", status: .disconnected, isEnabled: false)
+        let target = ControlTarget.resolve(services: [old, older], selectedID: nil, lastUsedID: nil)
+        #expect(target == .service(old))
+    }
+
     @Test func noServicesMeansNoneConfigured() {
         #expect(ControlTarget.resolve(services: [], selectedID: nil, lastUsedID: nil) == .noneConfigured)
     }

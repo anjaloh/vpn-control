@@ -31,4 +31,15 @@ import VPNKit
         #expect(!VPNStatus.connected.isTransitioning)
         #expect(!VPNStatus.disconnected.isTransitioning)
     }
+
+    @Test(arguments: [
+        (VPNStatus.disconnected, "Not Connected"),
+        (.connecting, "Connecting…"),
+        (.connected, "Connected"),
+        (.disconnecting, "Disconnecting…"),
+        (.unknown, "Unknown"),
+    ])
+    func labelsAreTheTextsThatThePersonReads(status: VPNStatus, expected: String) {
+        #expect(status.label == expected)
+    }
 }

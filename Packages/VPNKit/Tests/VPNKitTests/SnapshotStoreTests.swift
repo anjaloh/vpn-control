@@ -36,4 +36,16 @@ import VPNKit
         let services = store.read().services
         #expect(services.map(\.status) == [.connecting, .connected])
     }
+
+    @Test func markTransitionForADisconnectShowsDisconnecting() throws {
+        try store.write(
+            VPNSnapshot(
+                services: [VPNService(id: "A", name: "Office", status: .connected, isEnabled: true)],
+                lastUsedID: nil
+            ))
+
+        try store.markTransition(serviceID: "A", connect: false)
+
+        #expect(store.read().services.map(\.status) == [.disconnecting])
+    }
 }

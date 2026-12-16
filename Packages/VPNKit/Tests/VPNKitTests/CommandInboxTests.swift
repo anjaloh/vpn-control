@@ -47,6 +47,25 @@ import VPNKit
         #expect(inbox.drain(now: issued).isEmpty)
     }
 
+    @Test func aCommandAtTheLifetimeLimitIsKept() throws {
+        let issued = Date(timeIntervalSince1970: 1_000)
+        let command = VPNCommand(serviceID: "A", connect: true, issued: issued)
+        try inbox.post(command)
+
+        // Only commands older than 30 s are dropped. A command exactly 30 s old is not older.
+        #expect(inbox.drain(now: issued.addingTimeInterval(30)) == [command])
+    }
+
+    @Test func commandsForTwoServicesComeOldestFirst() throws {
+        let start = Date(timeIntervalSince1970: 1_000)
+        let first = VPNCommand(serviceID: "B", connect: true, issued: start)
+        let second = VPNCommand(serviceID: "A", connect: true, issued: start.addingTimeInterval(1))
+        try inbox.post(second)
+        try inbox.post(first)
+
+        #expect(inbox.drain(now: start.addingTimeInterval(2)) == [first, second])
+    }
+
     @Test func drainOnAMissingDirectoryIsEmpty() {
         #expect(inbox.drain(now: .now).isEmpty)
     }

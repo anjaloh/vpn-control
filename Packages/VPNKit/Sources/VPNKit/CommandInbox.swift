@@ -34,6 +34,7 @@ public struct CommandInbox: Sendable {
     }
 
     /// Removes all command files and returns the newest fresh command for each VPN.
+    /// The oldest command comes first, so the VPN of the newest command becomes the last used VPN.
     public func drain(now: Date) -> [VPNCommand] {
         let files =
             (try? FileManager.default.contentsOfDirectory(
