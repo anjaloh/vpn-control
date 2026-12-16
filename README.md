@@ -106,3 +106,7 @@ To see who started or stopped a VPN, read the macOS VPN log. Use the full path `
 ```
 
 macOS blocks other apps (also Terminal) from the App Group folder, so you cannot read `snapshot.json` directly.
+
+## License
+
+VPN Control has the MIT license. See `LICENSE`.
