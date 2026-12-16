@@ -1,3 +1,5 @@
+![VPN Control: your VPN, one tap away in Control Center on the Mac](docs/banner.png)
+
 # VPN Control
 
 A VPN toggle for macOS Control Center, like the VPN control on iPhone. It works with each VPN that macOS has in **System Settings > VPN**, also VPNs that VPN apps add (for example, Tailscale).

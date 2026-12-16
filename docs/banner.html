@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>VPN Control banner</title>
+<!--
+  The source of docs/banner.png, the banner in README.md. To make the image again, run in the project root:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+    --force-device-scale-factor=2 --window-size=1280,720 --default-background-color=00000000 \
+    --allow-file-access-from-files --screenshot=docs/banner.png "file://$PWD/docs/banner.html"
+-->
+<style>
+  :root {
+    --blue-top: #389eff;      /* the app icon gradient */
+    --blue-bottom: #0061e6;
+    --tile: #1c1c1e;
+    --ink: #f5f5f7;
+    --ink-soft: #a9b4c7;      /* secondary text, tinted toward the blue */
+    --gap: 12px;
+    --radius: 30px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 720px; background: transparent; }
+  body {
+    font-family: -apple-system, "SF Pro Display", system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: var(--gap);
+  }
+  .tile { border-radius: var(--radius); background: var(--tile); position: relative; overflow: hidden; }
+  .glyph {
+    display: block; background: currentColor;
+    -webkit-mask: url(../App/AppIcon.icon/Assets/globe.svg) center / 100% no-repeat, url(../App/AppIcon.icon/Assets/shield.svg) center / 100% no-repeat;
+            mask: url(../App/AppIcon.icon/Assets/globe.svg) center / 100% no-repeat, url(../App/AppIcon.icon/Assets/shield.svg) center / 100% no-repeat;
+  }
+  h1, h2, p { text-wrap: balance; }
+  h2 { font-size: 30px; line-height: 1.12; letter-spacing: -0.022em; font-weight: 600; }
+  p { font-size: 21px; line-height: 1.3; letter-spacing: -0.006em; color: var(--ink-soft); }
+
+  /* Hero */
+  .hero {
+    grid-column: 1 / 3; grid-row: 1 / 4;
+    background: linear-gradient(180deg, var(--blue-top), var(--blue-bottom));
+    padding: 52px; display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .hero .glyph { position: absolute; width: 620px; height: 620px; right: -150px; top: -130px; color: rgba(255,255,255,.2); }
+  .hero h1 { font-size: 76px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; }
+  .hero p { margin-top: 22px; font-size: 25px; line-height: 1.28; color: rgba(255,255,255,.86); max-width: 22ch; }
+
+  /* Controls */
+  .controls {
+    grid-column: 3 / 5; grid-row: 1 / 3;
+    background:
+      radial-gradient(120% 90% at 85% 0%, #3b2a66 0%, transparent 60%),
+      radial-gradient(90% 80% at 0% 100%, #7a3b1d 0%, transparent 62%),
+      #17171c;
+    padding: 40px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .control {
+    height: 96px; border-radius: 48px; padding: 0 22px 0 16px;
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,.13);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 10px 30px rgba(0,0,0,.28);
+  }
+  .control .glyph { width: 56px; height: 56px; flex: none; }
+  .control b { display: block; font-size: 23px; font-weight: 600; letter-spacing: -0.012em; }
+  .control span span { display: block; font-size: 20px; color: rgba(245,245,247,.66); margin-top: 1px; }
+  .control.on { background: #fff; color: #1d1d1f; box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+  .control.on .glyph { color: #0a72ee; }
+  .control.on span span { color: #6e6e73; }
+  .controls h2 { font-size: 38px; max-width: 14ch; }
+  .controls p { margin-top: 10px; color: rgba(245,245,247,.72); }
+
+  /* Small tiles */
+  .small { padding: 30px 30px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+  .small p { margin-top: 8px; }
+  .states { display: flex; align-items: center; gap: 5px; font-size: 16px; font-weight: 500; letter-spacing: -0.005em; white-space: nowrap; }
+  .states i { font-style: normal; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.1); color: var(--ink-soft); }
+  .states i.now { background: #fff; color: #1d1d1f; }
+  .states svg { width: 10px; height: 10px; flex: none; color: #6b7588; }
+  .states.kinds { gap: 7px; }
+</style>
+
+<section class="tile hero">
+  <span class="glyph" aria-hidden="true"></span>
+  <h1>Your VPN.<br>One tap away.</h1>
+  <p>VPN Control puts your VPN in Control Center on the Mac.</p>
+</section>
+
+<section class="tile controls">
+  <div class="stack" aria-hidden="true">
+    <div class="control on"><span class="glyph"></span><span><b>Office</b><span>Connected</span></span></div>
+    <div class="control"><span class="glyph"></span><span><b>Home</b><span>Off</span></span></div>
+  </div>
+  <div>
+    <h2>One control for each VPN.</h2>
+    <p>Add the control again for each VPN that you use.</p>
+  </div>
+</section>
+
+<section class="tile small">
+  <div class="states" aria-hidden="true">
+    <i>Off</i>
+    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2l4 4-4 4"/></svg>
+    <i>Starting…</i>
+    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2l4 4-4 4"/></svg>
+    <i class="now">Connected</i>
+  </div>
+  <div>
+    <h2>Live status.</h2>
+    <p>macOS tells the app when a VPN changes. Nothing polls.</p>
+  </div>
+</section>
+
+<section class="tile small">
+  <div class="states kinds" aria-hidden="true">
+    <i>IPSec</i><i>L2TP</i><i>VPN apps</i>
+  </div>
+  <div>
+    <h2>Every VPN.</h2>
+    <p>All VPNs in System Settings, also from VPN apps.</p>
+  </div>
+</section>
+</html>
