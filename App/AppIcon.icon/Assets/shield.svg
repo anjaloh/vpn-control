@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <!-- The shield badge at the bottom right of the globe. -->
-  <path transform="translate(690 680) scale(0.5) translate(-512 -526)" fill="#fff" d="M512 172c-14 0-27 5-40 10L274 262c-27 11-44 36-44 65v171c0 176 104 312 250 374 21 9 43 9 64 0 146-62 250-198 250-374V327c0-29-17-54-44-65L552 182c-13-5-26-10-40-10Z"/>
+  <!-- The shield badge at the bottom right of the globe. The left half is filled. -->
+  <defs>
+    <mask id="half" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <g transform="translate(690 680) scale(0.5) translate(-512 -526)">
+        <path transform="translate(512 526) scale(0.68) translate(-512 -526)" fill="#000" d="M512 172c-14 0-27 5-40 10L274 262c-27 11-44 36-44 65v171c0 176 104 312 250 374 21 9 43 9 64 0 146-62 250-198 250-374V327c0-29-17-54-44-65L552 182c-13-5-26-10-40-10Z"/>
+        <rect x="0" y="0" width="512" height="1024" fill="#fff"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#half)">
+    <path transform="translate(690 680) scale(0.5) translate(-512 -526)" fill="#fff" d="M512 172c-14 0-27 5-40 10L274 262c-27 11-44 36-44 65v171c0 176 104 312 250 374 21 9 43 9 64 0 146-62 250-198 250-374V327c0-29-17-54-44-65L552 182c-13-5-26-10-40-10Z"/>
+  </g>
 </svg>

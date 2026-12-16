@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <!-- A globe. The mask cuts a gap around the shield badge. -->
+  <!-- A tilted globe. The mask cuts a gap around the shield badge. -->
   <defs>
     <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
       <rect width="1024" height="1024" fill="#fff"/>
@@ -8,7 +8,9 @@
   </defs>
   <g mask="url(#gap)" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round">
     <circle cx="480" cy="480" r="270"/>
-    <ellipse cx="480" cy="480" rx="122" ry="270"/>
-    <path d="M210 480h540M480 210v540"/>
+    <g transform="rotate(20 480 480)">
+      <ellipse cx="480" cy="480" rx="122" ry="270"/>
+      <path d="M210 480h540M480 210v540"/>
+    </g>
   </g>
 </svg>
