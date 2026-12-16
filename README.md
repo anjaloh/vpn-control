@@ -11,7 +11,7 @@ The app has two parts:
 
 The two parts share an App Group container:
 
-- `snapshot.json` has the VPN list and the status of each VPN. Only the app writes it, except for a "connecting" or "disconnecting" mark from the extension.
+- `snapshot.json` has the VPN list, the status of each VPN, and the requests that macOS did not start yet. The app writes it. The extension only adds a request, so that the control shows "Starting…" or "Stopping…" immediately. A request ends after 30 seconds.
 - `commands/` has one file for each command from the extension. The app reads each file, then deletes it. The app ignores commands that are older than 30 seconds.
 
 When the extension writes a command, it sends a Darwin notification to wake the app. If the app does not run, the extension starts it.
@@ -22,18 +22,36 @@ The shared code is in `Packages/VPNKit`.
 
 - macOS 26 or later
 - Xcode 26 or later
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
+- [Homebrew](https://brew.sh), which the setup script uses to install [XcodeGen](https://github.com/yonaskolb/XcodeGen) and [xcode-build-server](https://github.com/SolaWing/xcode-build-server)
 - An Apple ID in **Xcode > Settings > Accounts**. A free account is sufficient.
+
+## Setup
+
+Run the setup script one time after you clone the repository, before you open the code in an editor:
+
+```sh
+scripts/setup.sh
+```
+
+The script does these steps:
+
+- It installs XcodeGen and xcode-build-server with Homebrew, if they are missing.
+- It makes `Config/Local.xcconfig` from the example, if the file is missing.
+- It makes the Xcode project and builds it without code signing.
+- It writes `buildServer.json`, which connects SourceKit-LSP to the Xcode project.
+
+Without `buildServer.json`, an editor that uses SourceKit-LSP (for example, Zed or VS Code) shows the error "No such module 'VPNKit'" in the app and the extension. The file has paths of your machine, so it is not in git.
+
+If the editor was open during the setup, restart its language server. After you add a Swift file, build one time, so that the editor knows the file.
 
 ## Build
 
-1. Copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig`.
-2. Set `DEVELOPMENT_TEAM` and `BUNDLE_ID_PREFIX` in `Config/Local.xcconfig`.
-3. Build the app, copy it to `/Applications`, and open it:
+1. Set `DEVELOPMENT_TEAM` and `BUNDLE_ID_PREFIX` in `Config/Local.xcconfig`.
+2. Build the app, copy it to `/Applications`, and open it:
    ```sh
    scripts/install.sh
    ```
-4. Open Control Center, click **Edit Controls**, and add the **VPN** control from **VPN Control**.
+3. Open Control Center, click **Edit Controls**, and add the **VPN** control from **VPN Control**.
 
 At first launch, the app turns on **Open at Login**, because the control shows a live state only while the app runs. You can turn it off in the menu bar menu.
 
