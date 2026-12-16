@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- A globe. The mask cuts a gap around the shield badge. -->
+  <defs>
+    <mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <path transform="translate(690 680) scale(0.5) translate(-512 -526)" fill="#000" stroke="#000" stroke-width="150" stroke-linejoin="round" d="M512 172c-14 0-27 5-40 10L274 262c-27 11-44 36-44 65v171c0 176 104 312 250 374 21 9 43 9 64 0 146-62 250-198 250-374V327c0-29-17-54-44-65L552 182c-13-5-26-10-40-10Z"/>
+    </mask>
+  </defs>
+  <g mask="url(#gap)" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round">
+    <circle cx="480" cy="480" r="270"/>
+    <ellipse cx="480" cy="480" rx="122" ry="270"/>
+    <path d="M210 480h540M480 210v540"/>
+  </g>
+</svg>
