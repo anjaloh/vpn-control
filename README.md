@@ -53,6 +53,8 @@ If the editor was open during the setup, restart its language server. After you 
    ```
 3. Open Control Center, click **Edit Controls**, and add the **VPN** control from **VPN Control**.
 
+To build the signed app without an install, run `scripts/build.sh`. The app is then in `build.noindex/Build/Products/Debug`.
+
 At first launch, the app turns on **Open at Login**, because the control shows a live state only while the app runs. You can turn it off in the menu bar menu.
 
 To hide the menu bar icon, click **Hide Menu Bar Icon…** in the menu bar menu. The app continues to run, and the control continues to work. To show the icon again, open **VPN Control** again (for example, from Spotlight).
