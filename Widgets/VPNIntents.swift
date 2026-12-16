@@ -60,8 +60,10 @@ struct ToggleVPNIntent: SetValueIntent {
     func perform() async throws -> some IntentResult {
         guard !serviceID.isEmpty else { return .result() }
 
-        try SharedContainer.inbox.post(VPNCommand(serviceID: serviceID, connect: value, issued: .now))
-        try? SharedContainer.snapshots.markTransition(serviceID: serviceID, connect: value)
+        let now = Date.now
+        try SharedContainer.inbox.post(VPNCommand(serviceID: serviceID, connect: value, issued: now))
+        try? SharedContainer.snapshots.addRequest(
+            ConnectionRequest(connect: value, since: now), serviceID: serviceID)
 
         if appIsRunning {
             CFNotificationCenterPostNotification(

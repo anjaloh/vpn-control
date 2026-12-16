@@ -42,4 +42,17 @@ import VPNKit
     func labelsAreTheTextsThatThePersonReads(status: VPNStatus, expected: String) {
         #expect(status.label == expected)
     }
+
+    // The medium tile in Control Center has space for approximately 11 characters on one line.
+    @Test(arguments: [
+        (VPNStatus.disconnected, "Off"),
+        (.connecting, "Connecting…"),
+        (.connected, "Connected"),
+        (.disconnecting, "Stopping…"),
+        (.unknown, "Unknown"),
+    ])
+    func controlLabelsAreShort(status: VPNStatus, expected: String) {
+        #expect(status.controlLabel == expected)
+        #expect(status.controlLabel.count <= 11)
+    }
 }

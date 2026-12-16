@@ -29,6 +29,15 @@ public enum VPNStatus: String, Codable, Sendable, CaseIterable {
         case .unknown: "Unknown"
         }
     }
+
+    /// The text for the Control Center tile, where a long text breaks into two lines.
+    public var controlLabel: String {
+        switch self {
+        case .disconnected: "Off"
+        case .disconnecting: "Stopping…"
+        case .connecting, .connected, .unknown: label
+        }
+    }
 }
 
 /// A VPN service from the current macOS network set.

@@ -21,31 +21,43 @@ import VPNKit
         #expect(store.read() == snapshot)
     }
 
-    @Test func markTransitionChangesOnlyThatService() throws {
-        try store.write(
-            VPNSnapshot(
-                services: [
-                    VPNService(id: "A", name: "Office", status: .disconnected, isEnabled: true),
-                    VPNService(id: "B", name: "Home", status: .connected, isEnabled: true),
-                ],
-                lastUsedID: nil
-            ))
+    @Test func addRequestRecordsTheRequestAndKeepsTheStatus() throws {
+        let services = [
+            VPNService(id: "A", name: "Office", status: .disconnected, isEnabled: true),
+            VPNService(id: "B", name: "Home", status: .connected, isEnabled: true),
+        ]
+        try store.write(VPNSnapshot(services: services, lastUsedID: nil))
+        let request = ConnectionRequest(connect: true, since: Date(timeIntervalSince1970: 1_000))
 
-        try store.markTransition(serviceID: "A", connect: true)
+        try store.addRequest(request, serviceID: "A")
 
-        let services = store.read().services
-        #expect(services.map(\.status) == [.connecting, .connected])
+        #expect(store.read() == VPNSnapshot(services: services, requests: ["A": request], lastUsedID: nil))
     }
 
-    @Test func markTransitionForADisconnectShowsDisconnecting() throws {
-        try store.write(
-            VPNSnapshot(
-                services: [VPNService(id: "A", name: "Office", status: .connected, isEnabled: true)],
-                lastUsedID: nil
-            ))
+    @Test func addRequestForAnUnknownServiceChangesNothing() throws {
+        let snapshot = VPNSnapshot(
+            services: [VPNService(id: "A", name: "Office", status: .connected, isEnabled: true)],
+            lastUsedID: nil
+        )
+        try store.write(snapshot)
 
-        try store.markTransition(serviceID: "A", connect: false)
+        try store.addRequest(
+            ConnectionRequest(connect: false, since: Date(timeIntervalSince1970: 1_000)), serviceID: "gone")
 
-        #expect(store.read().services.map(\.status) == [.disconnecting])
+        #expect(store.read() == snapshot)
+    }
+
+    // The app does not run, so only the reader can end an old request.
+    @Test func shownServicesShowARequestOnlyFor30Seconds() {
+        let since = Date(timeIntervalSince1970: 1_000)
+        let office = VPNService(id: "A", name: "Office", status: .connected, isEnabled: true)
+        let snapshot = VPNSnapshot(
+            services: [office],
+            requests: ["A": ConnectionRequest(connect: false, since: since)],
+            lastUsedID: nil
+        )
+
+        #expect(snapshot.shownServices(now: since.addingTimeInterval(30)).map(\.status) == [.disconnecting])
+        #expect(snapshot.shownServices(now: since.addingTimeInterval(31)) == [office])
     }
 }

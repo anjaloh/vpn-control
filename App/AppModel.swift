@@ -11,8 +11,9 @@ import WidgetKit
 final class AppModel {
     static let shared = AppModel()
 
+    /// The VPNs with the status to show: an open request shows as a transition.
     private(set) var services: [VPNService] = []
-    private(set) var errors: [String: String] = [:]
+    private var phases = ConnectionPhases()
     private(set) var opensAtLogin = SMAppService.mainApp.status == .enabled
     private(set) var showsMenuBarIcon =
         UserDefaults.standard.object(forKey: AppModel.showsMenuBarIconKey) as? Bool ?? true
@@ -24,6 +25,7 @@ final class AppModel {
     @ObservationIgnored private let inbox = SharedContainer.inbox
     @ObservationIgnored private var lastUsedID: String?
 
+    var errors: [String: String] { phases.errors }
     var anyConnected: Bool { services.contains { $0.status == .connected } }
 
     private init() {
@@ -39,9 +41,9 @@ final class AppModel {
     }
 
     /// Connects or disconnects a VPN because the person asked to.
-    func setConnected(_ connect: Bool, id: String) {
-        errors[id] = nil
+    func setConnected(_ connect: Bool, id: String, at time: Date = .now) {
         lastUsedID = id
+        phases.apply(.request(ConnectionRequest(connect: connect, since: time)), to: id)
         do {
             if connect {
                 try monitor.connect(id)
@@ -49,9 +51,16 @@ final class AppModel {
                 try monitor.disconnect(id)
             }
         } catch {
-            errors[id] = error.localizedDescription
+            phases.apply(.failure(error.localizedDescription), to: id)
         }
         publish(monitor.services)
+
+        // macOS sends no event when a request has no effect. End such a request by time.
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(ConnectionPhase.timeout + 1))
+            guard let self else { return }
+            publish(monitor.services)
+        }
     }
 
     func setOpensAtLogin(_ enabled: Bool) {
@@ -74,14 +83,15 @@ final class AppModel {
         UserDefaults.standard.set(shown, forKey: Self.showsMenuBarIconKey)
     }
 
-    private func publish(_ services: [VPNService]) {
-        if services != self.services { self.services = services }
-        let ids = Set(services.map(\.id))
-        errors = errors.filter { ids.contains($0.key) }
+    /// Takes the VPNs with the status that macOS reports.
+    private func publish(_ system: [VPNService]) {
+        phases.update(services: system, now: .now)
+        let shown = phases.shown(system)
+        if shown != services { services = shown }
 
         // Compare with the file, not with `self.services`: the extension writes a
-        // transition there, and the app must correct it if the request failed.
-        let snapshot = VPNSnapshot(services: services, lastUsedID: lastUsedID)
+        // request there, and the app must remove it when the request ends.
+        let snapshot = VPNSnapshot(services: system, requests: phases.requests, lastUsedID: lastUsedID)
         guard snapshots.read() != snapshot else { return }
         try? snapshots.write(snapshot)
         ControlCenter.shared.reloadControls(ofKind: SharedContainer.controlKind)
@@ -89,7 +99,8 @@ final class AppModel {
 
     private func processCommands() {
         for command in inbox.drain(now: .now) {
-            setConnected(command.connect, id: command.serviceID)
+            // The same time as in the request that the extension wrote to the snapshot.
+            setConnected(command.connect, id: command.serviceID, at: command.issued)
         }
     }
 

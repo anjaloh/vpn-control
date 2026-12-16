@@ -42,15 +42,15 @@ extension VPNControlWidget {
         func currentValue(configuration: SelectVPNIntent) async throws -> State {
             let snapshot = SharedContainer.snapshots.read()
             let target = ControlTarget.resolve(
-                services: snapshot.services,
+                services: snapshot.shownServices(now: .now),
                 selectedID: configuration.vpn?.id,
                 lastUsedID: snapshot.lastUsedID
             )
             switch target {
             case let .service(service):
-                // "Not Connected" does not fit on one line of the medium tile.
-                let detail = service.status == .disconnected ? "Off" : service.status.label
-                return State(serviceID: service.id, name: service.name, detail: detail, isOn: service.status.isOn)
+                return State(
+                    serviceID: service.id, name: service.name, detail: service.status.controlLabel,
+                    isOn: service.status.isOn)
             case .unavailable:
                 return State(
                     serviceID: "", name: configuration.vpn?.name ?? "VPN", detail: "Not Available", isOn: false)
