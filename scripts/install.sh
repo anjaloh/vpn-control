@@ -8,9 +8,9 @@ test -f Config/Local.xcconfig || { echo "Config/Local.xcconfig is missing. See R
 
 xcodegen generate --quiet
 xcodebuild -project VPNControl.xcodeproj -scheme VPNControl -configuration Debug \
-  -derivedDataPath build -allowProvisioningUpdates -quiet build
+  -derivedDataPath build.noindex -allowProvisioningUpdates -quiet build
 
 pkill -x "VPN Control" || true
-ditto "build/Build/Products/Debug/VPN Control.app" "/Applications/VPN Control.app"
+ditto "build.noindex/Build/Products/Debug/VPN Control.app" "/Applications/VPN Control.app"
 open "/Applications/VPN Control.app"
 echo "Installed /Applications/VPN Control.app"

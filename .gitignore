@@ -2,7 +2,7 @@
 .build/
 .swiftpm/
 DerivedData/
-build/
+build.noindex/
 xcuserdata/
 *.xcodeproj/
 Config/Local.xcconfig

@@ -12,5 +12,5 @@ swift format lint --strict --recursive App Widgets Packages
 echo "== Build"
 xcodegen generate --quiet
 xcodebuild -project VPNControl.xcodeproj -scheme VPNControl -configuration Debug \
-  -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
+  -derivedDataPath build.noindex CODE_SIGNING_ALLOWED=NO -quiet build
 echo "All checks passed."
