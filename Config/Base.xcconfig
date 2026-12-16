@@ -1,0 +1,10 @@
+// Shared build settings. Put your own values in Config/Local.xcconfig (not in git).
+// See Config/Local.xcconfig.example.
+
+DEVELOPMENT_TEAM =
+BUNDLE_ID_PREFIX = com.example
+
+#include? "Local.xcconfig"
+
+// On macOS, an App Group that starts with the team ID needs no provisioning profile.
+APP_GROUP = $(DEVELOPMENT_TEAM).$(BUNDLE_ID_PREFIX).vpncontrol
