@@ -37,6 +37,8 @@ The shared code is in `Packages/VPNKit`.
 
 At first launch, the app turns on **Open at Login**, because the control shows a live state only while the app runs. You can turn it off in the menu bar menu.
 
+To hide the menu bar icon, click **Hide Menu Bar Icon…** in the menu bar menu. The app continues to run, and the control continues to work. To show the icon again, open **VPN Control** again (for example, from Spotlight).
+
 To control more than one VPN, add the control more than one time. Then select a VPN for each control. A control without a selected VPN uses the VPN that you used last.
 
 To find your team ID, open the generated project in Xcode and select your team in **Signing & Capabilities**. Xcode then writes `DEVELOPMENT_TEAM` into `VPNControl.xcodeproj/project.pbxproj`. Copy this value to `Config/Local.xcconfig`, because `xcodegen generate` replaces the project file.

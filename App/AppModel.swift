@@ -14,6 +14,10 @@ final class AppModel {
     private(set) var services: [VPNService] = []
     private(set) var errors: [String: String] = [:]
     private(set) var opensAtLogin = SMAppService.mainApp.status == .enabled
+    private(set) var showsMenuBarIcon =
+        UserDefaults.standard.object(forKey: AppModel.showsMenuBarIconKey) as? Bool ?? true
+
+    private static let showsMenuBarIconKey = "showsMenuBarIcon"
 
     @ObservationIgnored private let monitor = SystemVPNMonitor()
     @ObservationIgnored private let snapshots = SharedContainer.snapshots
@@ -61,6 +65,13 @@ final class AppModel {
             // The status below shows the real result.
         }
         opensAtLogin = SMAppService.mainApp.status == .enabled
+    }
+
+    /// The app continues to run without the icon, so the control continues to work.
+    /// To show the icon again, the person opens the app again.
+    func setShowsMenuBarIcon(_ shown: Bool) {
+        showsMenuBarIcon = shown
+        UserDefaults.standard.set(shown, forKey: Self.showsMenuBarIconKey)
     }
 
     private func publish(_ services: [VPNService]) {
