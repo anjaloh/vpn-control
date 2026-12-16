@@ -84,6 +84,8 @@ scripts/check.sh
 
 This script runs the unit tests, the `swift format` linter, and a build without code signing.
 
+GitHub Actions runs the same script for each push to `main` and for each pull request. The workflow is in `.github/workflows/ci.yml`.
+
 `vpnctl` is a small command-line tool for manual checks:
 
 ```sh
