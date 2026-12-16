@@ -82,9 +82,11 @@ Run the checks:
 scripts/check.sh
 ```
 
-This script runs the unit tests, the `swift format` linter, and a build without code signing.
+This script runs the unit tests, the `swift format` linter, and a build without code signing. To run only some of them, give their names: `scripts/check.sh test lint`.
 
-GitHub Actions runs the same script for each push to `main` and for each pull request. The workflow is in `.github/workflows/ci.yml`.
+GitHub Actions runs the three checks as parallel jobs for each push to `main` and for each pull request. A last job, **Gate**, passes only if all three passed. Require only **Gate** in the branch protection rules. The workflow is in `.github/workflows/ci.yml`.
+
+Dependabot opens a pull request each week for new versions of the GitHub Actions and of the Swift packages in `Packages/VPNKit`. Its configuration is in `.github/dependabot.yml`.
 
 `vpnctl` is a small command-line tool for manual checks:
 

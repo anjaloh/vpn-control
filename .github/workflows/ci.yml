@@ -14,23 +14,54 @@ permissions:
   contents: read
 
 jobs:
-  check:
-    name: Tests, lint, and build
-    # macOS 26 with Xcode 26 is the oldest system that the project supports.
+  # The three checks run at the same time. Each one runs a part of scripts/check.sh.
+  # macOS 26 with Xcode 26 is the oldest system that the project supports.
+  test:
+    name: Tests
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: swift --version
+      - run: scripts/check.sh test
+
+  lint:
+    name: Lint
+    runs-on: macos-26
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: swift format --version
+      - run: scripts/check.sh lint
+
+  build:
+    name: Build
     runs-on: macos-26
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Show the tool versions
-        run: |
-          sw_vers
-          xcodebuild -version
-          swift --version
-
+      - run: xcodebuild -version
       - name: Install XcodeGen
         run: brew install xcodegen
+      - run: scripts/check.sh build
 
-      # The script runs the unit tests, the linter, and a build without code signing.
-      - name: Run the checks
-        run: scripts/check.sh
+  # The one check to require in the branch protection rules. It fails if a check
+  # failed, was canceled, or did not run.
+  gate:
+    name: Gate
+    if: always()
+    needs: [test, lint, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Make sure that all checks passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            if [ "$result" != "success" ]; then
+              echo "A check did not pass."
+              exit 1
+            fi
+          done

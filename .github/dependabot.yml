@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # The actions in .github/workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  # The Swift packages that Packages/VPNKit/Package.swift uses. It uses none at this
+  # time, so this entry starts to work when the first one is added.
+  - package-ecosystem: swift
+    directory: /Packages/VPNKit
+    schedule:
+      interval: weekly
