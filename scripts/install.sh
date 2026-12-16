@@ -7,8 +7,11 @@ cd "$(dirname "$0")/.."
 test -f Config/Local.xcconfig || { echo "Config/Local.xcconfig is missing. See README.md." >&2; exit 1; }
 
 xcodegen generate --quiet
+# macOS keeps the icon and the widget data of an app for each build number. Give each
+# install a new build number, so that Control Center reads the icon and the widgets again.
 xcodebuild -project VPNControl.xcodeproj -scheme VPNControl -configuration Debug \
-  -derivedDataPath build.noindex -allowProvisioningUpdates -quiet build
+  -derivedDataPath build.noindex -allowProvisioningUpdates -quiet build \
+  CURRENT_PROJECT_VERSION="$(date +%Y%m%d%H%M%S)"
 
 BUILT="$PWD/build.noindex/Build/Products/Debug/VPN Control.app"
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
